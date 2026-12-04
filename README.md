@@ -2,7 +2,7 @@
 
 A full-stack, enterprise-grade event hosting and moderation system built with **Spring Boot 3 (Java 17+)**, **PostgreSQL 16**, and **React (Vite + React Router)**.
 
----
+----
 
 ## 🚀 One-Command Docker Run (All Services Together)
 
