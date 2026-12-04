@@ -20,6 +20,11 @@ pipeline {
 
                 sh 'mvn -B -f backend/pom.xml clean verify'
             }
+            post {
+                always {
+                    junit 'backend/target/surefire-reports/*.xml'
+                }
+            }
         }
     }
 
