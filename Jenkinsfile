@@ -5,36 +5,31 @@ pipeline {
     tools {
         maven 'maven3'
     }
+
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out EventSpot source code'
+                echo 'EventSpot source code checked out'
             }
         }
 
-        stage('Build') {
+        stage('Build and Test') {
             steps {
                 echo 'Building EventSpot backend'
 
-                sh 'mvn -B -f backend/pom.xml clean package -DskipTests'
-            }
-        }
-
-        stage('Post Build') {
-            steps {
-                echo 'Build process completed'
+                sh 'mvn -B -f backend/pom.xml clean verify'
             }
         }
     }
 
     post {
         success {
-            echo 'EventSpot build successful!'
+            echo 'EventSpot CI completed successfully!'
         }
 
         failure {
-            echo 'EventSpot build failed!'
+            echo 'EventSpot CI failed!'
         }
 
         always {
