@@ -1,4 +1,4 @@
-# EventSpot — Artist Event Hosting & Admin Moderation Platform
+# EventSpot — Artist Event Hosting & Admin Moderation Platform with CI/CD pipeline(Github actions + Jenkinsfile)
 
 A full-stack, enterprise-grade event hosting and moderation system built with **Spring Boot 3 (Java 17+)**, **PostgreSQL 16**, and **React (Vite + React Router)**.
 
