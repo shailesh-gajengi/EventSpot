@@ -26,6 +26,12 @@ pipeline {
                 }
             }
         }
+        stage('Archive Artifact') {
+            steps {
+                archiveArtifacts artifacts: 'backend/target/*.jar',
+                fingerprint: true
+            }
+        }
     }
 
     post {
