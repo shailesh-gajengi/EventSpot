@@ -50,7 +50,7 @@ services:
         condition: service_healthy
 
   # 3. React Frontend (Host port changed to 5180)
-   frontend:
+  frontend:
     image: shaileshgajengi/eventspot-frontend:${IMAGE_TAG:-latest}
     build:
       context: ./frontend
