@@ -22,7 +22,7 @@ services:
 
   # 2. Spring Boot 3 Backend (Host port changed to 8085)
     # 2. Spring Boot 3 Backend (Host port changed to 8085)
-  backend:
+    backend:
     image: shaileshgajengi/eventspot-backend:${IMAGE_TAG:-latest}
     build:
       context: ./backend
