@@ -63,8 +63,14 @@ pipeline {
         stage('Deploy') {
             when { branch 'main' }
             steps {
-                echo 'Deploying EventSpot with Docker Compose...'
-                sh "IMAGE_TAG=${BUILD_NUMBER} docker compose up -d"
+                echo 'Deploying EventSpot to AWS EC2...'
+                withCredentials([file(credentialsId: 'ec2-ssh-key', variable: 'EC2_KEY')]) {
+                    sh '''
+                        chmod 600 "$EC2_KEY"
+                        scp -i "$EC2_KEY" -o StrictHostKeyChecking=no docker-compose.yml ubuntu@13.53.134.84:~/eventspot/
+                        ssh -i "$EC2_KEY" -o StrictHostKeyChecking=no ubuntu@13.53.134.84 "mkdir -p ~/eventspot/backend ~/eventspot/frontend && cd ~/eventspot && IMAGE_TAG=${BUILD_NUMBER} docker compose pull && IMAGE_TAG=${BUILD_NUMBER} docker compose up -d --no-build"
+                    '''
+                }
             }
         }
     }
